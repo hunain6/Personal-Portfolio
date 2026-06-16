@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- SEO -->
+  <title>Hunain Farhat — AI & ML Engineer</title>
+  <meta name="description" content="Portfolio of Hunain Farhat — AI & Machine Learning Engineer specializing in RAG systems, predictive modeling, and intelligent applications. Based in Islamabad, Pakistan." />
+  <meta name="keywords" content="Hunain Farhat, AI Engineer, Machine Learning, RAG, Python, PyTorch, Portfolio, Islamabad" />
+  <meta name="author" content="Hunain Farhat" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Hunain Farhat — AI & ML Engineer" />
+  <meta property="og:description" content="Building intelligent systems that solve real-world problems." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://hunain6.github.io" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Hunain Farhat — AI & ML Engineer" />
+
+  <!-- Canonical -->
+  <link rel="canonical" href="https://hunain6.github.io" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+
+  <!-- Favicon (inline SVG as data URI) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23050510'/><text x='16' y='22' text-anchor='middle' font-family='monospace' font-size='16' fill='%2300d4ff'>HF</text></svg>" />
+</head>
+
+<body>
+  <!-- ════════════════════════════════════════
+       NAVBAR
+  ═══════════════════════════════════════════ -->
+  <nav id="navbar" role="navigation" aria-label="Main navigation">
+    <div class="container">
+      <div class="nav-inner">
+        <a class="nav-logo" href="#hero" aria-label="Hunain Farhat Home">
+          Hunain<span>.</span>
+        </a>
+
+        <ul class="nav-links" id="nav-links" role="list">
+          <li><a href="#hero">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#certifications">Certifications</a></li>
+          <li><a href="#contact" class="nav-cta">Contact</a></li>
+        </ul>
+
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ════════════════════════════════════════
+       HERO
+  ═══════════════════════════════════════════ -->
+  <section id="hero" aria-label="Introduction">
+    <canvas id="hero-3d" aria-hidden="true"></canvas>
+
+    <div class="container">
+      <div class="hero-inner">
+
+        <!-- Text -->
+        <div class="hero-text">
+          <p class="hero-greeting">// Hello, world!</p>
+
+          <h1 class="hero-name">
+            Hi, I'm<br/>
+            <span class="glow">Hunain Farhat</span>
+          </h1>
+
+          <div class="hero-typed-wrap">
+            <span id="typed-text"></span>
+          </div>
+
+          <p class="hero-bio">
+            I build intelligent systems by cleaning and processing data, training and fine-tuning
+            machine learning models, evaluating their performance, and optimizing them for
+            real-world applications.
+          </p>
+
+          <div class="hero-buttons">
+            <a href="assets/resume/Hunain_Farhat_Resume.pdf"
+               download="Hunain_Farhat_Resume.pdf"
+               class="btn btn-primary"
+               aria-label="Download Resume">
+              ↓ Download Resume
+            </a>
+            <a href="#contact" class="btn btn-outline">
+              Contact Me →
+            </a>
+          </div>
+        </div>
+
+        <!-- 3D Model placeholder (Three.js renders into hero-3d canvas instead) -->
+        <div class="hero-model" aria-hidden="true">
+          <!-- Three.js scene is rendered in #hero-3d canvas (position:absolute) -->
+          <!-- This div provides the grid layout space on the right -->
+          <div style="width:100%; height:520px;"></div>
+        </div>
+
+      </div>
+    </div>
+
+
+  </section>
+
+  <!-- ════════════════════════════════════════
+       ABOUT
+  ═══════════════════════════════════════════ -->
+  <section id="about" class="section" aria-label="About me">
+    <div class="container">
+      <div class="about-inner">
+
+        <!-- Image -->
+        <div class="about-image-wrap reveal">
+          <div class="about-image-frame">
+            <img src="assets/profile1.jpeg"
+                 alt="Hunain Farhat — AI Engineer"
+                 width="380" height="380"
+                 id="profile-img" />
+          </div>
+          <div class="about-badge glass-card">
+            <span class="about-badge-icon">🤖</span>
+            <div class="about-badge-text">
+              <strong>1+ Year</strong>
+              <span>Building with AI</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Content -->
+        <div class="about-content">
+          <div class="reveal">
+            <p class="section-tag">About Me</p>
+            <h2 class="section-title">Turning <span>Data</span> into Decisions</h2>
+            <p class="section-subtitle">
+              A quick intro to who I am and what drives me.
+            </p>
+          </div>
+
+          <p class="about-bio reveal reveal-delay-1">
+            I'm <strong>Hunain Farhat</strong>, an aspiring <strong>AI & Machine Learning Engineer</strong>
+            currently pursuing my Bachelor's in Computer Science at <strong>Bahria University, Islamabad</strong>
+           . I have practical experience developing ML and AI-based projects focused on solving real-world problems from predictive systems to RAG-powered research assistants.<br/><br/>
+            I'm passionate about exploring cutting-edge advancements in AI and applying them to build
+            efficient, impactful solutions. My goal is to grow into a skilled AI professional and contribute
+            to projects that genuinely matter.
+          </p>
+
+          <!-- Stats -->
+          <div class="about-stats reveal reveal-delay-2">
+            <div class="glass-card stat-card">
+              <div class="stat-number" data-target="10" data-suffix="+">0</div>
+              <div class="stat-label">Projects Completed</div>
+            </div>
+            <div class="glass-card stat-card">
+              <div class="stat-number" data-target="3" data-suffix="">0</div>
+              <div class="stat-label">Certificates Earned</div>
+            </div>
+            <div class="glass-card stat-card">
+              <div class="stat-number" data-target="3" data-suffix="+">0</div>
+              <div class="stat-label">Years Experience</div>
+            </div>
+          </div>
+
+          <!-- Skills -->
+          <div class="reveal reveal-delay-3">
+            <p  style="margin-bottom:16px;">Technical Skills</p>
+            <div class="skills-grid">
+
+              <div class="skill-chip"><span class="skill-dot"></span>C++</div>
+              <div class="skill-chip"><span class="skill-dot"></span>Python</div>
+               <div class="skill-chip"><span class="skill-dot"></span>OpenCV</div>
+              <div class="skill-chip"><span class="skill-dot"></span>Flask</div>
+              <div class="skill-chip"><span class="skill-dot"></span>FastAPI</div>
+              <div class="skill-chip"><span class="skill-dot"></span>Scikit-learn</div>
+              <div class="skill-chip"><span class="skill-dot"></span>Pandas</div>
+              <div class="skill-chip"><span class="skill-dot"></span>NumPy</div>
+              <div class="skill-chip"><span class="skill-dot"></span>HTML5</div>
+              <div class="skill-chip"><span class="skill-dot"></span>CSS3</div>
+              <div class="skill-chip"><span class="skill-dot"></span>Javascript</div>
+              <div class="skill-chip"><span class="skill-dot"></span>Nodejs</div>
+              <div class="skill-chip"><span class="skill-dot"></span>RAG</div>
+              <div class="skill-chip"><span class="skill-dot"></span>ChromaDB</div>
+              <div class="skill-chip"><span class="skill-dot"></span>LangChain</div>
+              <div class="skill-chip"><span class="skill-dot"></span>MySQL</div>
+              <div class="skill-chip"><span class="skill-dot"></span>MongoDB</div>
+              <div class="skill-chip"><span class="skill-dot"></span>Firebase</div>
+              <div class="skill-chip"><span class="skill-dot"></span>Git / GitHub</div>
+              <div class="skill-chip"><span class="skill-dot"></span>Flutter</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════
+       PROJECTS
+  ═══════════════════════════════════════════ -->
+  <section id="projects" class="section" aria-label="My projects">
+    <div class="container">
+      <div class="projects-header">
+        <div class="reveal">
+          <p class="section-tag">My Work</p>
+          <h2 class="section-title">Featured <span>Projects</span></h2>
+          <p class="section-subtitle">A selection of things I've built from ML pipelines to full-stack apps.</p>
+        </div>
+        <a href="https://github.com/hunain6" target="_blank" rel="noopener"
+           class="btn btn-outline reveal" style="flex-shrink:0; height:fit-content;">
+          View All on GitHub ↗
+        </a>
+      </div>
+
+      <!-- Cards injected by projects.js -->
+      <div class="projects-grid" id="projects-grid" role="list">
+        <p style="color:var(--text-muted); font-size:14px;">Loading projects…</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════
+       CERTIFICATIONS
+  ═══════════════════════════════════════════ -->
+  <section id="certifications" class="section" aria-label="Certifications">
+    <div class="container">
+      <div class="reveal" style="margin-bottom:48px;">
+        <p class="section-tag">Credentials</p>
+        <h2 class="section-title">Certifications <span>&amp; Courses</span></h2>
+        <p class="section-subtitle">Verified credentials from recognized platforms and institutions.</p>
+      </div>
+
+      <!-- Filters -->
+      <div class="certs-filters reveal" role="group" aria-label="Filter certifications">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="AI">AI / ML</button>
+        <button class="filter-btn" data-filter="Development">Development</button>
+      </div>
+
+      <!-- Cards injected by main.js -->
+      <div class="certs-grid" id="certs-grid" role="list">
+        <p style="color:var(--text-muted); font-size:14px;">Loading certifications…</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════
+       CONTACT
+  ═══════════════════════════════════════════ -->
+  <section id="contact" class="section" aria-label="Contact me">
+    <div class="container">
+      <div class="reveal" style="margin-bottom:56px; text-align:center;">
+        <p class="section-tag" style="justify-content:center;">Get In Touch</p>
+        <h2 class="section-title">Let's <span>Work Together</span></h2>
+        <p class="section-subtitle" style="margin: 12px auto 0;">
+          Have a project in mind or just want to say hi? I'd love to hear from you.
+        </p>
+      </div>
+
+      <div class="contact-inner">
+        <!-- Form -->
+        <div class="contact-left reveal">
+          <form class="contact-form" id="contact-form" novalidate aria-label="Contact form">
+            <div class="form-group">
+              <label for="name">Name</label>
+              <input type="text" id="name" name="name" placeholder="Your full name" required  />
+            </div>
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" placeholder="you@example.com" required  />
+            </div>
+            <div class="form-group">
+              <label for="subject">Subject</label>
+              <input type="text" id="subject" name="subject" placeholder="What's this about?" required />
+            </div>
+            <div class="form-group">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" placeholder="Tell me about your project or idea…" required></textarea>
+            </div>
+            <div id="form-status" class="form-status" role="alert" aria-live="polite"></div>
+            <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;">
+              Send Message →
+            </button>
+          </form>
+
+          <!-- Info -->
+          <div class="contact-info">
+            <div class="glass-card contact-info-item">
+              <div class="contact-info-icon">✉️</div>
+              <div class="contact-info-text">
+                <small>Email</small>
+                <a href="mailto:hunainfarhat9@gmail.com">hunainfarhat9@gmail.com</a>
+              </div>
+            </div>
+            <div class="glass-card contact-info-item">
+              <div class="contact-info-icon">📱</div>
+              <div class="contact-info-text">
+                <small>Phone</small>
+                <a href="tel:+923355123763">+92 335 512 3763</a>
+              </div>
+            </div>
+            <div class="glass-card contact-info-item">
+              <div class="contact-info-icon">📍</div>
+              <div class="contact-info-text">
+                <small>Location</small>
+                <span>Islamabad, Pakistan</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Social -->
+          <div>
+            <p style="font-size:13px; color:var(--text-muted); margin-bottom:14px; text-transform:uppercase; letter-spacing:1px;">Find me on</p>
+            <div class="social-links">
+              <a href="https://github.com/hunain6" target="_blank" rel="noopener"
+                 class="social-link" aria-label="GitHub" title="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+              </a>
+              <a href="https://www.linkedin.com/in/hunain-farhat-b2414934a/" target="_blank" rel="noopener"
+                 class="social-link" aria-label="LinkedIn" title="LinkedIn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+              </a>
+              <a href="https://www.instagram.com/hunain.fht" target="_blank" rel="noopener"
+                 class="social-link" aria-label="Instagram" title="Instagram">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+              </a>
+              <a href="https://www.facebook.com/share/1bqxfC8Z5X/" target="_blank" rel="noopener"
+                 class="social-link" aria-label="Facebook" title="Facebook">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3D Model -->
+        <div class="contact-right reveal reveal-delay-2">
+          <canvas id="contact-3d" aria-hidden="true"></canvas>
+          <p style="text-align:center; margin-top:16px; font-size:12px; color:var(--text-muted); letter-spacing:1px;">
+            ↑ Mouse over to interact
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════
+       FOOTER
+  ═══════════════════════════════════════════ -->
+  <footer id="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-inner">
+        <!-- Brand -->
+        <div class="footer-brand">
+          <span class="nav-logo">Hunain<span>.</span></span>
+          <p>
+            AI & Machine Learning Engineer building intelligent systems
+            that solve real-world problems. Based in Islamabad, Pakistan.
+          </p>
+          <div class="footer-social">
+            <a href="https://github.com/hunain6" target="_blank" rel="noopener" class="social-link" aria-label="GitHub">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+            </a>
+            <a href="https://www.linkedin.com/in/hunain-farhat-b2414934a/" target="_blank" rel="noopener" class="social-link" aria-label="LinkedIn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+            </a>
+            <a href="https://www.instagram.com/hunain.fht" target="_blank" rel="noopener" class="social-link" aria-label="Instagram">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+            </a>
+            <a href="https://www.facebook.com/share/1bqxfC8Z5X/" target="_blank" rel="noopener" class="social-link" aria-label="Facebook">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div>
+          <p class="footer-heading">Quick Links</p>
+          <ul class="footer-links">
+            <li><a href="#hero">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#certifications">Certifications</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+
+        <!-- Connect -->
+        <div>
+          <p class="footer-heading">Let's Connect</p>
+          <ul class="footer-links">
+            <li><a href="mailto:hunainfarhat9@gmail.com">hunainfarhat9@gmail.com</a></li>
+            <li><a href="tel:+923355123763">+92 335 512 3763</a></li>
+            <li><a href="https://github.com/hunain6" target="_blank" rel="noopener">github.com/hunain6</a></li>
+            <li><a href="assets/resume/Hunain_Farhat_Resume.pdf" download>Download Resume</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Bottom -->
+      <div class="footer-bottom">
+        <p class="footer-copy">
+          © 2025 <span>Hunain Farhat</span>. Crafted with ☕ and lots of Python.
+        </p>
+        <p class="footer-copy">
+          Built with <span>Three.js</span> · Tailwind CSS
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ════════════════════════════════════════
+       SCRIPTS
+  ═══════════════════════════════════════════ -->
+  <!-- Three.js CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+
+  <!-- Portfolio JS (defer after Three.js) -->
+  <script>
+    // Load scripts in order after DOM ready
+    window.addEventListener('load', function () {
+      function loadScript(src, cb) {
+        const s = document.createElement('script');
+        s.src = src;
+        s.onload = cb;
+        document.body.appendChild(s);
+      }
+      loadScript('js/three-hero.js', function () {
+        loadScript('js/three-contact.js', null);
+      });
+    });
+  </script>
+  <script src="js/projects.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>

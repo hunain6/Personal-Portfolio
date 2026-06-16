@@ -1,0 +1,30 @@
+[
+  
+  {
+    "id": 1,
+    "title": "AI For Everyone (Coursera)",
+    "issuer": "Coursera / DeepLearning.AI",
+    "date": "May 2025",
+    "category": "AI",
+    "credential": "https://www.coursera.org/account/accomplishments/verify/Z472PT6ATZR5",
+    "image": "assets/images/Coursera deep learning certificate.jpg"
+  },
+  {
+    "id": 2,
+    "title": "Introduction to Front-End Development (Coursera)",
+    "issuer": "Coursera",
+    "date": "April 2025",
+    "category": "Web",
+    "credential": "https://www.coursera.org/account/accomplishments/verify/JJO1T77BB88E",
+    "image": "assets/images/introduction to web-development certificate.jpg"
+  },
+  {
+    "id": 3,
+    "title": "Programming with JavaScript (Coursera)",
+    "issuer": "Coursera",
+    "date": "March 2025",
+    "category": "Development",
+    "credential": "https://www.coursera.org/account/accomplishments/verify/UJ903PLP35EK",
+    "image": "assets/images/Programming with javascript.jpg"
+  }
+]
