@@ -96,20 +96,66 @@
   });
 
   const form = document.getElementById('contact-form');
+  const contactStatus = document.getElementById('contact-status');
+  const sendButton = form.querySelector('button[type="submit"]');
+  const contactFields = [...form.querySelectorAll('input, textarea')];
+  const contactEndpoint = new URL(form.action);
+  contactEndpoint.pathname = '/ajax' + contactEndpoint.pathname;
+
+  function emailDraft(data) {
+    const address = document.getElementById('contact-email').getAttribute('href');
+    const subject = encodeURIComponent(data.get('subject'));
+    const body = encodeURIComponent(
+      'Name: ' + data.get('name') + '\r\nReply to: ' + data.get('email') + '\r\n\r\n' + data.get('message')
+    );
+    return address + '?subject=' + subject + '&body=' + body;
+  }
 
   form.addEventListener('input', (event) => {
     event.target.setCustomValidity('');
+    const draft = contactStatus.querySelector('a');
+    if (draft) draft.href = emailDraft(new FormData(form));
   });
 
-  form.addEventListener('submit', (event) => {
-    for (const [field, value] of new FormData(form)) {
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (sendButton.disabled) return;
+    const data = new FormData(form);
+    for (const [field, value] of data) {
       if (!value.trim()) {
-        event.preventDefault();
         const input = form.elements.namedItem(field);
         input.setCustomValidity('Please complete this field.');
         input.reportValidity();
         return;
       }
+      data.set(field, value.trim());
+    }
+
+    sendButton.disabled = true;
+    contactFields.forEach(field => { field.readOnly = true; });
+    contactStatus.textContent = 'Sending your message…';
+
+    try {
+      const response = await fetch(contactEndpoint, {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        body: data,
+        signal: AbortSignal.timeout(12000)
+      });
+      const result = await response.json();
+      if (!response.ok || (result.success !== true && result.success !== 'true')) {
+        throw new Error('Submission was not confirmed');
+      }
+      form.reset();
+      contactStatus.textContent = 'Thanks! Your message was submitted.';
+    } catch {
+      const draft = document.createElement('a');
+      draft.href = emailDraft(data);
+      draft.textContent = 'Open your draft in email';
+      contactStatus.replaceChildren('Delivery could not be confirmed. ', draft, '.');
+    } finally {
+      contactFields.forEach(field => { field.readOnly = false; });
+      sendButton.disabled = false;
     }
   });
 

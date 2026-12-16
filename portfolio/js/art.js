@@ -4,6 +4,7 @@
   const strings = stage.querySelector('canvas');
   const cards = [...stage.querySelectorAll('.skill-card')];
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const phoneLayout = matchMedia('(max-width: 620px)');
   const turn = Math.PI * 2;
 
   function prepare(canvas) {
@@ -65,6 +66,9 @@
     frame = null;
     const width = stage.clientWidth;
     const height = stage.clientHeight;
+    const phone = phoneLayout.matches;
+    const columns = 4;
+    const rows = Math.ceil(cards.length / columns);
     const mobile = width < 590;
     const phase = reduced.matches ? 0 : time / 1250;
     tilt.x += (pointer.x - tilt.x) * .09;
@@ -79,6 +83,17 @@
       const depth = radius * Math.cos(rotation);
       const active = card.matches(':hover, :focus-within, :active');
       const motion = reduced.matches ? 0 : 1;
+      if (phone) {
+        const column = index % columns;
+        const row = Math.floor(index / columns);
+        const stagger = row % 2 ? .14 : -.14;
+        const x = width / columns * (column + .5 + stagger);
+        const y = height / rows * (row + .5)
+          + motion * (3 * Math.sin(phase + index) - (active ? 4 : 0));
+        card.style.transform = 'translate(' + x + 'px,' + y + 'px)';
+        card.style.zIndex = active ? 30 : 10;
+        return { x, y: y - 8, active };
+      }
       const shift = motion * (depth * .65 + .35);
       const x = width / 2 + (width / 2 - (mobile ? 38 : 64)) * radius * Math.sin(rotation)
         + tilt.x * shift * (mobile ? 9 : 42);
@@ -100,13 +115,27 @@
       context.stroke();
     }
 
-    for (let i = 0; i < 12; i++) {
-      connect(points[8 + i], points[8 + (i + 1) % 12], 12);
-      connect(points[8 + i], points[1 + Math.round(i * 7 / 12) % 7], 16);
-    }
-    for (let i = 0; i < 7; i++) {
-      connect(points[1 + i], points[1 + (i + 1) % 7], 10);
-      connect(points[0], points[1 + i], 13);
+    if (phone) {
+      points.forEach((point, index) => {
+        const column = index % columns;
+        const row = Math.floor(index / columns);
+        if (column < columns - 1 && points[index + 1]) connect(point, points[index + 1], 10);
+        if (points[index + columns] && (column + row) % 2 === 0) {
+          connect(point, points[index + columns], 4);
+          if (column < columns - 1 && points[index + columns + 1]) {
+            connect(point, points[index + columns + 1], 12);
+          }
+        }
+      });
+    } else {
+      for (let i = 0; i < 12; i++) {
+        connect(points[8 + i], points[8 + (i + 1) % 12], 12);
+        connect(points[8 + i], points[1 + Math.round(i * 7 / 12) % 7], 16);
+      }
+      for (let i = 0; i < 7; i++) {
+        connect(points[1 + i], points[1 + (i + 1) % 7], 10);
+        connect(points[0], points[1 + i], 13);
+      }
     }
     if (!reduced.matches) schedule();
   }
@@ -137,4 +166,5 @@
   stage.addEventListener('focusin', schedule);
   stage.addEventListener('focusout', schedule);
   reduced.addEventListener('change', schedule);
+  phoneLayout.addEventListener('change', schedule);
 })();

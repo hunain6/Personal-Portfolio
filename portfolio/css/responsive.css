@@ -36,26 +36,21 @@
 }
 @media (max-width: 620px) {
   .container { width: calc(100% - 36px); }
-  .hero-name { font-size: clamp(4rem, 18vw, 6rem); max-width: 7ch; margin-inline: auto; }
+  .hero-name { font-size: clamp(2.85rem, 12vw, 5rem); text-wrap: balance; }
   .hero-buttons { gap: 8px; }
   .hero-buttons .btn { padding-inline: 12px; font-size: .8rem; }
-  .constellation.ready { height: 580px; }
+  .constellation.ready {
+    height: clamp(392px, 104vw, 500px);
+    border-radius: 22px;
+    background:
+      radial-gradient(circle, #bdc8f6 1px, transparent 1px) center / 16px 16px,
+      linear-gradient(135deg, #f1f4ff, #faf8ff);
+  }
   .skill-card button, .skill-static { font-size: .65rem; }
   .skill-icon { width: 42px; font-size: 1.45rem; }
-  .about-inner, .contact-inner { grid-template-columns: 1fr; }
-  .about-image-wrap { width: min(100%, 335px); }
-}
-@media (max-width: 480px) {
-  .ready .skill-card button > span:last-child {
-    position: absolute;
-    top: 110%;
-    padding: 3px 6px;
-    background: white;
-    border-radius: 6px;
-    opacity: 0;
-    pointer-events: none;
-  }
-  .ready .skill-card button:is(:hover, :focus, :active) > span:last-child { opacity: 1; }
+  .about-inner, .contact-inner { grid-template-columns: minmax(0, 1fr); }
+  .about-image-wrap { width: min(100%, 335px); justify-self: center; }
+  .about-stats { justify-content: start; }
 }
 @media (max-width: 360px) {
   .skill-icon { width: 36px; font-size: 1.25rem; }
