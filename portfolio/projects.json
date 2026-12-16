@@ -1,72 +1,85 @@
 [
   {
+    "id": 8,
+    "title": "ScholarsMate: An AI Assistant for Academic Synthesis",
+    "description": "A RAG assistant that synthesizes uploaded research papers, generates literature matrices, and supports active learning. Layout-aware PDF processing grounds answers in page-level citations. LiteLLM supports multiple providers, with AWS Bedrock as the default.",
+    "technologies": [
+      "Python",
+      "FastAPI",
+      "PyMuPDF",
+      "LangChain",
+      "ChromaDB",
+      "LiteLLM",
+      "AWS Bedrock",
+      "React",
+      "Docker",
+      "Caddy",
+      "AWS"
+    ],
+    "github": "https://github.com/bilal-hn/ScholarsMate",
+    "skillUsage": {
+      "Python": "Runs the document ingestion and retrieval backend.",
+      "AWS": "Hosts the containerized application and provides the default model through Bedrock.",
+      "FastAPI": "Exposes the API used by the research assistant frontend.",
+      "RAG": "Retrieves passages from uploaded papers so answers can cite the source pages.",
+      "ChromaDB": "Stores document embeddings for similarity search.",
+      "LangChain": "Supports document chunking and retrieval.",
+      "JavaScript": "Powers the React interface for working with papers and AI responses."
+    }
+  },
+  {
+    "id": 9,
+    "title": "ChatSense: A fine-tuned Chat Summarizer",
+    "description": "Summarizes long chat conversations with DistilBART fine-tuned using LoRA. It trains on SAMSum, evaluates summaries with ROUGE, and makes the model available through an interactive Streamlit app.",
+    "technologies": [
+      "Python",
+      "PyTorch",
+      "Hugging Face Transformers",
+      "DistilBART",
+      "LoRA / PEFT",
+      "SAMSum Dataset",
+      "Hugging Face Datasets",
+      "ROUGE",
+      "Streamlit"
+    ],
+    "github": "https://github.com/hunain6/ChatSense-A-Fine-Tuned-Chat-Summarizer-Powered-by-LoRA",
+    "skillUsage": {
+      "Python": "Runs the fine-tuning, evaluation, and Streamlit app."
+    }
+  },
+  {
     "id": 1,
     "title": "Dengue Risk Prediction System",
-    "description": "A machine learning-powered healthcare analytics platform that predicts dengue outbreak risk levels using historical weather and dengue case data. The system analyzes trends from 2016–2024 and generates predictive insights to support early disease prevention and public health planning.",
-    "technologies": ["Python", "Scikit-learn", "Pandas", "Numpy", "Flutter" ,"Time Series"],
-    "github": "https://github.com/hunain6",
-    "demo": "#",
-    "image": "assets/images/dengueproject.jpeg",
-    "category": "AI/ML"
+    "description": "A machine learning platform that combines historical weather records and dengue case data to forecast outbreak risk and support early public health planning.",
+    "technologies": [
+      "Python",
+      "Scikit-learn",
+      "Pandas",
+      "NumPy",
+      "Flutter"
+    ],
+    "github": "https://github.com/hunain6/Dengue-Risk-Prediction-System",
+    "skillUsage": {
+      "Python": "Runs the data preparation and outbreak prediction pipeline.",
+      "Scikit-learn": "Supports model training and evaluation for outbreak risk prediction.",
+      "Pandas": "Prepares historical weather and dengue case records for modeling.",
+      "NumPy": "Supports numerical processing in the machine learning pipeline.",
+      "Flutter": "Provides the mobile interface for the prediction system."
+    }
   },
   {
     "id": 2,
     "title": "Image Steganography App",
-    "description": "A Flutter-based mobile application that securely hides secret messages within images using steganography techniques. The app enables secure communication while maintaining image quality and usability.",
-    "technologies": ["OpenCV ", "Flutter", "Dart", "Image Processing"],
-    "github": "https://github.com/hunain6",
-    "demo": "#",
-    "image": "assets/images/stegovaultproject.png",
-    "category": "Image Processing"
-  },
-  {
-    "id": 3,
-    "title": "Sudoku Solver & Visualizer",
-    "description": "An interactive Sudoku game developed with C++ and Raylib that automatically solves puzzles using recursive backtracking algorithms. The project provides a visual demonstration of algorithmic problem-solving and search techniques.",
-    "technologies": ["C++", "Raylib", "Algorithms(Recursion, Backtracking)"],
-    "github": "https://github.com/hunain6",
-    "demo": "#",
-    "image": "assets/images/sodukoproject.png",
-    "category": "Algorithms"
-  },
-  {
-    "id": 4,
-    "title": "AI-Powered Email Spam Detection",
-    "description": "A machine learning application that automatically classifies emails as spam or legitimate messages. The system uses text preprocessing and classification algorithms to improve email security and reduce unwanted communications.",
-    "technologies": ["Python", "NLTK", "Scikit-learn"],
-    "github": "https://github.com/hunain6",
-    "demo": "#",
-    "image": "assets/images/spam-sample.svg",
-    "category": "AI/ML"
-  },
-  {
-    "id": 5,
-    "title": "Disaster Management System",
-    "description": "A full-stack disaster relief management platform designed to streamline victim registration, donation tracking, volunteer coordination, and relief operations. Built with a structured database architecture to improve emergency response and resource management.",
-    "technologies": ["MySQL", "Node.js", "Express", "React"],
-    "github": "https://github.com/hunain6",
-    "demo": "#",
-    "image": "assets/images/database erd.png",
-    "category": "Database"
-  },
-  {
-    "id": 6,
-    "title": "Car Parts Restaurant Website",
-    "description": "A responsive website project featuring structured layouts, navigation, and interactive web components. Built to strengthen front-end development skills using HTML, CSS, and modern web design practices.",
-    "technologies": ["HTML", "CSS", "JavaScript"],
-    "github": "https://github.com/hunain6",
-    "demo": "#",
-    "image": "assets/images/carparts.png",
-    "category": "Front-end"
-  },
-  {
-    "id": 7,
-    "title": "Bluetooth-Controlled Smart Car Robot",
-    "description": "Designed and developed an Arduino-powered smart robotic vehicle capable of wireless navigation through Bluetooth communication. The robot uses an Arduino Uno microcontroller, L298N motor driver, and DC motors to execute movement commands received from a mobile device. The project demonstrates embedded systems programming, motor control, wireless communication, and real-time hardware integration.",
-    "technologies": ["Arduino", "Bluetooth (HC-05)", "L298N", "Embedded Systems"],
-    "github": "#",
-    "demo": "#",
-    "image": "assets/images/robotcar.png",
-    "category": "Embedded"
+    "description": "A Flutter app that uses image processing to hide and extract text messages within images while preserving their appearance.",
+    "technologies": [
+      "OpenCV",
+      "Flutter",
+      "Dart"
+    ],
+    "github": "https://github.com/hunain6/Image_Stegnography_App",
+    "skillUsage": {
+      "OpenCV": "Processes images for hiding and extracting text.",
+      "Flutter": "Provides the mobile interface for selecting and processing images."
+    }
   }
 ]

@@ -27,9 +27,10 @@
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
 
   <!-- Styles -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/devicon/2.18.0/devicon.min.css" />
   <link rel="stylesheet" href="css/style.css" />
   <link rel="stylesheet" href="css/responsive.css" />
 
@@ -45,166 +46,130 @@
     <div class="container">
       <div class="nav-inner">
         <a class="nav-logo" href="#hero" aria-label="Hunain Farhat Home">
-          Hunain<span>.</span>
+          Hunain
         </a>
 
         <ul class="nav-links" id="nav-links" role="list">
           <li><a href="#hero">Home</a></li>
           <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
           <li><a href="#projects">Projects</a></li>
           <li><a href="#certifications">Certifications</a></li>
           <li><a href="#contact" class="nav-cta">Contact</a></li>
         </ul>
 
-        <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+        <button class="hamburger" id="hamburger" type="button" aria-label="Toggle menu" aria-controls="nav-links" aria-expanded="false">
           <span></span><span></span><span></span>
         </button>
       </div>
     </div>
   </nav>
 
-  <!-- ════════════════════════════════════════
-       HERO
-  ═══════════════════════════════════════════ -->
-  <section id="hero" aria-label="Introduction">
-    <canvas id="hero-3d" aria-hidden="true"></canvas>
-
-    <div class="container">
-      <div class="hero-inner">
-
-        <!-- Text -->
-        <div class="hero-text">
-          <p class="hero-greeting">// Hello, world!</p>
-
-          <h1 class="hero-name">
-            Hi, I'm<br/>
-            <span class="glow">Hunain Farhat</span>
-          </h1>
-
-          <div class="hero-typed-wrap">
-            <span id="typed-text"></span>
-          </div>
-
-          <p class="hero-bio">
-            I build intelligent systems by cleaning and processing data, training and fine-tuning
-            machine learning models, evaluating their performance, and optimizing them for
-            real-world applications.
-          </p>
-
-          <div class="hero-buttons">
-            <a href="assets/resume/Hunain_Farhat_Resume.pdf"
-               download="Hunain_Farhat_Resume.pdf"
-               class="btn btn-primary"
-               aria-label="Download Resume">
-              ↓ Download Resume
-            </a>
-            <a href="#contact" class="btn btn-outline">
-              Contact Me →
-            </a>
-          </div>
+  <main>
+  <section id="hero" tabindex="-1" aria-label="Introduction">
+    <canvas class="hero-art" aria-hidden="true"></canvas>
+    <div class="container hero-inner">
+      <div class="hero-text">
+        <p class="hero-greeting">Software Engineer (AI &amp; ML)</p>
+        <h1 class="hero-name">Hunain Farhat</h1>
+        <p class="hero-bio">
+          Engineering intelligence. Creating impact.
+        </p>
+        <div class="hero-buttons">
+          <a href="assets/resume/Hunain_Farhat_Resume.pdf" download="Hunain_Farhat_Resume.pdf"
+             class="btn btn-primary">Download Resume ↓</a>
+          <a href="#contact" class="btn btn-outline">Contact Me ↗</a>
         </div>
-
-        <!-- 3D Model placeholder (Three.js renders into hero-3d canvas instead) -->
-        <div class="hero-model" aria-hidden="true">
-          <!-- Three.js scene is rendered in #hero-3d canvas (position:absolute) -->
-          <!-- This div provides the grid layout space on the right -->
-          <div style="width:100%; height:520px;"></div>
-        </div>
-
       </div>
     </div>
-
-
   </section>
 
   <!-- ════════════════════════════════════════
        ABOUT
   ═══════════════════════════════════════════ -->
-  <section id="about" class="section" aria-label="About me">
+  <section id="about" tabindex="-1" class="section" aria-label="About me">
     <div class="container">
       <div class="about-inner">
 
         <!-- Image -->
-        <div class="about-image-wrap reveal">
+        <div class="about-image-wrap">
           <div class="about-image-frame">
-            <img src="assets/profile1.jpeg"
+            <img src="assets/profile1.jpeg?v=ab291bf3"
                  alt="Hunain Farhat — AI Engineer"
                  width="380" height="380"
-                 id="profile-img" />
-          </div>
-          <div class="about-badge glass-card">
-            <span class="about-badge-icon">🤖</span>
-            <div class="about-badge-text">
-              <strong>1+ Year</strong>
-              <span>Building with AI</span>
-            </div>
+                 />
           </div>
         </div>
 
         <!-- Content -->
         <div class="about-content">
-          <div class="reveal">
-            <p class="section-tag">About Me</p>
-            <h2 class="section-title">Turning <span>Data</span> into Decisions</h2>
-            <p class="section-subtitle">
-              A quick intro to who I am and what drives me.
-            </p>
+          <div>
+            
+            <h2 class="section-title">Turning Data into Decisions</h2>
           </div>
 
-          <p class="about-bio reveal reveal-delay-1">
-            I'm <strong>Hunain Farhat</strong>, an aspiring <strong>AI & Machine Learning Engineer</strong>
-            currently pursuing my Bachelor's in Computer Science at <strong>Bahria University, Islamabad</strong>
-           . I have practical experience developing ML and AI-based projects focused on solving real-world problems from predictive systems to RAG-powered research assistants.<br/><br/>
-            I'm passionate about exploring cutting-edge advancements in AI and applying them to build
-            efficient, impactful solutions. My goal is to grow into a skilled AI professional and contribute
-            to projects that genuinely matter.
+          <p class="about-bio">
+            I'm <strong>Hunain Farhat</strong>, an aspiring <strong>Software Engineer specializing in AI & Machine Learning.</strong>I am
+            currently pursuing my Bachelor's in Computer Science at <strong>Bahria University, Islamabad</strong>. <br/>
+            I'm passionate about building intelligent software solutions that solve real-world problems. 
+            I have hands-on experience developing AI-powered web and mobile applications, working with machine learning models, fine-tuning LLMs, and building Retrieval-Augmented Generation (RAG) systems. Alongside AI, I have a growing foundation in AWS cloud technologies and Linux, enabling me to take solutions beyond development and towards deployment.
+            I enjoy exploring emerging technologies and turning innovative ideas into practical, scalable products.
           </p>
 
           <!-- Stats -->
-          <div class="about-stats reveal reveal-delay-2">
-            <div class="glass-card stat-card">
-              <div class="stat-number" data-target="10" data-suffix="+">0</div>
+          <div class="about-stats">
+            <div class="stat-card">
+              <div class="stat-number">10+</div>
               <div class="stat-label">Projects Completed</div>
             </div>
-            <div class="glass-card stat-card">
-              <div class="stat-number" data-target="3" data-suffix="">0</div>
+            <div class="stat-card">
+              <div class="stat-number">3</div>
               <div class="stat-label">Certificates Earned</div>
             </div>
-            <div class="glass-card stat-card">
-              <div class="stat-number" data-target="3" data-suffix="+">0</div>
-              <div class="stat-label">Years Experience</div>
-            </div>
-          </div>
-
-          <!-- Skills -->
-          <div class="reveal reveal-delay-3">
-            <p  style="margin-bottom:16px;">Technical Skills</p>
-            <div class="skills-grid">
-
-              <div class="skill-chip"><span class="skill-dot"></span>C++</div>
-              <div class="skill-chip"><span class="skill-dot"></span>Python</div>
-               <div class="skill-chip"><span class="skill-dot"></span>OpenCV</div>
-              <div class="skill-chip"><span class="skill-dot"></span>Flask</div>
-              <div class="skill-chip"><span class="skill-dot"></span>FastAPI</div>
-              <div class="skill-chip"><span class="skill-dot"></span>Scikit-learn</div>
-              <div class="skill-chip"><span class="skill-dot"></span>Pandas</div>
-              <div class="skill-chip"><span class="skill-dot"></span>NumPy</div>
-              <div class="skill-chip"><span class="skill-dot"></span>HTML5</div>
-              <div class="skill-chip"><span class="skill-dot"></span>CSS3</div>
-              <div class="skill-chip"><span class="skill-dot"></span>Javascript</div>
-              <div class="skill-chip"><span class="skill-dot"></span>Nodejs</div>
-              <div class="skill-chip"><span class="skill-dot"></span>RAG</div>
-              <div class="skill-chip"><span class="skill-dot"></span>ChromaDB</div>
-              <div class="skill-chip"><span class="skill-dot"></span>LangChain</div>
-              <div class="skill-chip"><span class="skill-dot"></span>MySQL</div>
-              <div class="skill-chip"><span class="skill-dot"></span>MongoDB</div>
-              <div class="skill-chip"><span class="skill-dot"></span>Firebase</div>
-              <div class="skill-chip"><span class="skill-dot"></span>Git / GitHub</div>
-              <div class="skill-chip"><span class="skill-dot"></span>Flutter</div>
-            </div>
+            
           </div>
 
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills" tabindex="-1" class="section" aria-labelledby="skills-title">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title" id="skills-title">Technical <span>Skills</span></h2>
+      </div>
+      <div class="constellation">
+        <aside class="skill-usage" id="skill-usage" aria-labelledby="skill-usage-title" hidden>
+          <div class="skill-usage-copy" aria-live="polite">
+            <h3 id="skill-usage-title"></h3>
+            <div class="skill-usage-content"></div>
+          </div>
+          <button type="button" class="skill-usage-close" aria-label="Close skill details">&times;</button>
+        </aside>
+        <canvas aria-hidden="true"></canvas>
+        <ul class="skills-grid" role="list">
+        <li class="skill-card"><button type="button" aria-controls="skill-usage"><span class="skill-icon" aria-hidden="true"><b>Py</b><i class="devicon-python-plain colored"></i></span><span>Python</span></button></li>
+        <li class="skill-card"><span class="skill-static"><span class="skill-icon" aria-hidden="true"><b>C++</b><i class="devicon-cplusplus-plain colored"></i></span><span>C++</span></span></li>
+        <li class="skill-card"><button type="button" aria-controls="skill-usage"><span class="skill-icon" aria-hidden="true"><b>CV</b><i class="devicon-opencv-plain colored"></i></span><span>OpenCV</span></button></li>
+        <li class="skill-card"><button type="button" aria-controls="skill-usage"><span class="skill-icon" aria-hidden="true"><b>AWS</b><i class="devicon-amazonwebservices-plain-wordmark colored"></i></span><span>AWS</span></button></li>
+        <li class="skill-card"><button type="button" aria-controls="skill-usage"><span class="skill-icon" aria-hidden="true"><b>FA</b><i class="devicon-fastapi-plain colored"></i></span><span>FastAPI</span></button></li>
+        <li class="skill-card"><button type="button" aria-controls="skill-usage"><span class="skill-icon" aria-hidden="true"><b>SK</b><i class="devicon-scikitlearn-plain colored"></i></span><span>Scikit-learn</span></button></li>
+        <li class="skill-card"><button type="button" aria-controls="skill-usage"><span class="skill-icon" aria-hidden="true"><b>Pd</b><i class="devicon-pandas-plain colored"></i></span><span>Pandas</span></button></li>
+        <li class="skill-card"><button type="button" aria-controls="skill-usage"><span class="skill-icon" aria-hidden="true"><b>Np</b><i class="devicon-numpy-plain colored"></i></span><span>NumPy</span></button></li>
+        <li class="skill-card"><button type="button" aria-controls="skill-usage"><span class="skill-icon" aria-hidden="true"><b>&lt;/&gt;</b><i class="devicon-html5-plain colored"></i></span><span>HTML5</span></button></li>
+        <li class="skill-card"><button type="button" aria-controls="skill-usage"><span class="skill-icon" aria-hidden="true"><b>CSS</b><i class="devicon-css3-plain colored"></i></span><span>CSS3</span></button></li>
+        <li class="skill-card"><button type="button" aria-controls="skill-usage"><span class="skill-icon" aria-hidden="true"><b>JS</b><i class="devicon-javascript-plain colored"></i></span><span>JavaScript</span></button></li>
+        <li class="skill-card"><button type="button" aria-controls="skill-usage"><span class="skill-icon" aria-hidden="true"><b>JS</b><i class="devicon-nodejs-plain colored"></i></span><span>Node.js</span></button></li>
+        <li class="skill-card"><button type="button" aria-controls="skill-usage"><span class="skill-icon" aria-hidden="true"><b>↳</b></span><span>RAG</span></button></li>
+        <li class="skill-card"><button type="button" aria-controls="skill-usage"><span class="skill-icon" aria-hidden="true"><b>◉</b></span><span>ChromaDB</span></button></li>
+        <li class="skill-card"><button type="button" aria-controls="skill-usage"><span class="skill-icon" aria-hidden="true"><b>⇄</b></span><span>LangChain</span></button></li>
+        <li class="skill-card"><button type="button" aria-controls="skill-usage"><span class="skill-icon" aria-hidden="true"><b>SQL</b><i class="devicon-mysql-original colored"></i></span><span>MySQL</span></button></li>
+        <li class="skill-card"><button type="button" aria-controls="skill-usage"><span class="skill-icon" aria-hidden="true"><b>DB</b><i class="devicon-mongodb-plain colored"></i></span><span>MongoDB</span></button></li>
+        <li class="skill-card"><button type="button" aria-controls="skill-usage"><span class="skill-icon" aria-hidden="true"><b>Fb</b><i class="devicon-firebase-plain colored"></i></span><span>Firebase</span></button></li>
+        <li class="skill-card"><button type="button" aria-controls="skill-usage"><span class="skill-icon" aria-hidden="true"><b>Git</b><i class="devicon-github-original colored"></i></span><span>Git / GitHub</span></button></li>
+        <li class="skill-card"><button type="button" aria-controls="skill-usage"><span class="skill-icon" aria-hidden="true"><b>Fl</b><i class="devicon-flutter-plain colored"></i></span><span>Flutter</span></button></li>
+      </ul>
       </div>
     </div>
   </section>
@@ -212,23 +177,16 @@
   <!-- ════════════════════════════════════════
        PROJECTS
   ═══════════════════════════════════════════ -->
-  <section id="projects" class="section" aria-label="My projects">
+  <section id="projects" tabindex="-1" class="section" aria-label="My projects">
     <div class="container">
-      <div class="projects-header">
-        <div class="reveal">
-          <p class="section-tag">My Work</p>
-          <h2 class="section-title">Featured <span>Projects</span></h2>
-          <p class="section-subtitle">A selection of things I've built from ML pipelines to full-stack apps.</p>
-        </div>
-        <a href="https://github.com/hunain6" target="_blank" rel="noopener"
-           class="btn btn-outline reveal" style="flex-shrink:0; height:fit-content;">
-          View All on GitHub ↗
-        </a>
+      <div class="section-header">
+        <h2 class="section-title">Featured <span>Projects</span></h2>
+        <p class="section-subtitle">A selection of things I've built from ML pipelines to full-stack apps.</p>
       </div>
 
       <!-- Cards injected by projects.js -->
       <div class="projects-grid" id="projects-grid" role="list">
-        <p style="color:var(--text-muted); font-size:14px;">Loading projects…</p>
+        <p class="form-hint">Loading projects…</p>
       </div>
     </div>
   </section>
@@ -236,24 +194,17 @@
   <!-- ════════════════════════════════════════
        CERTIFICATIONS
   ═══════════════════════════════════════════ -->
-  <section id="certifications" class="section" aria-label="Certifications">
+  <section id="certifications" tabindex="-1" class="section" aria-label="Certifications">
     <div class="container">
-      <div class="reveal" style="margin-bottom:48px;">
-        <p class="section-tag">Credentials</p>
+      <div class="section-header">
+       
         <h2 class="section-title">Certifications <span>&amp; Courses</span></h2>
         <p class="section-subtitle">Verified credentials from recognized platforms and institutions.</p>
       </div>
 
-      <!-- Filters -->
-      <div class="certs-filters reveal" role="group" aria-label="Filter certifications">
-        <button class="filter-btn active" data-filter="all">All</button>
-        <button class="filter-btn" data-filter="AI">AI / ML</button>
-        <button class="filter-btn" data-filter="Development">Development</button>
-      </div>
-
       <!-- Cards injected by main.js -->
       <div class="certs-grid" id="certs-grid" role="list">
-        <p style="color:var(--text-muted); font-size:14px;">Loading certifications…</p>
+        <p class="form-hint">Loading certifications…</p>
       </div>
     </div>
   </section>
@@ -261,60 +212,54 @@
   <!-- ════════════════════════════════════════
        CONTACT
   ═══════════════════════════════════════════ -->
-  <section id="contact" class="section" aria-label="Contact me">
+  <section id="contact" tabindex="-1" class="section" aria-label="Contact me">
     <div class="container">
-      <div class="reveal" style="margin-bottom:56px; text-align:center;">
-        <p class="section-tag" style="justify-content:center;">Get In Touch</p>
+      <div class="section-header">
+        
         <h2 class="section-title">Let's <span>Work Together</span></h2>
-        <p class="section-subtitle" style="margin: 12px auto 0;">
-          Have a project in mind or just want to say hi? I'd love to hear from you.
-        </p>
+        <p class="section-subtitle">Have a project in mind or just want to say hi? I'd love to hear from you.</p>
       </div>
 
       <div class="contact-inner">
-        <!-- Form -->
-        <div class="contact-left reveal">
-          <form class="contact-form" id="contact-form" novalidate aria-label="Contact form">
-            <div class="form-group">
-              <label for="name">Name</label>
-              <input type="text" id="name" name="name" placeholder="Your full name" required  />
-            </div>
-            <div class="form-group">
-              <label for="email">Email</label>
-              <input type="email" id="email" name="email" placeholder="you@example.com" required  />
-            </div>
-            <div class="form-group">
-              <label for="subject">Subject</label>
-              <input type="text" id="subject" name="subject" placeholder="What's this about?" required />
-            </div>
-            <div class="form-group">
-              <label for="message">Message</label>
-              <textarea id="message" name="message" placeholder="Tell me about your project or idea…" required></textarea>
-            </div>
-            <div id="form-status" class="form-status" role="alert" aria-live="polite"></div>
-            <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;">
-              Send Message →
-            </button>
-          </form>
+        <form class="contact-form" id="contact-form" action="https://formsubmit.co/hunainfarhat9@gmail.com" method="post" aria-label="Contact form">
+          <div class="form-group">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" autocomplete="name" placeholder="Your full name" required />
+          </div>
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" autocomplete="email" placeholder="you@example.com" required />
+          </div>
+          <div class="form-group">
+            <label for="subject">Subject</label>
+            <input type="text" id="subject" name="subject" placeholder="What's this about?" required />
+          </div>
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" placeholder="Tell me about your project or idea…" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Send Message</button>
+        </form>
 
+        <aside class="contact-details" aria-label="Other ways to connect">
           <!-- Info -->
           <div class="contact-info">
-            <div class="glass-card contact-info-item">
-              <div class="contact-info-icon">✉️</div>
+            <div class="contact-info-item">
+              <div class="contact-info-icon" aria-hidden="true">✉</div>
               <div class="contact-info-text">
                 <small>Email</small>
-                <a href="mailto:hunainfarhat9@gmail.com">hunainfarhat9@gmail.com</a>
+                <a id="contact-email" href="mailto:hunainfarhat9@gmail.com">hunainfarhat9@gmail.com</a>
               </div>
             </div>
-            <div class="glass-card contact-info-item">
-              <div class="contact-info-icon">📱</div>
+            <div class="contact-info-item">
+              <div class="contact-info-icon" aria-hidden="true">☎</div>
               <div class="contact-info-text">
                 <small>Phone</small>
                 <a href="tel:+923355123763">+92 335 512 3763</a>
               </div>
             </div>
-            <div class="glass-card contact-info-item">
-              <div class="contact-info-icon">📍</div>
+            <div class="contact-info-item">
+              <div class="contact-info-icon" aria-hidden="true">⌖</div>
               <div class="contact-info-text">
                 <small>Location</small>
                 <span>Islamabad, Pakistan</span>
@@ -324,7 +269,7 @@
 
           <!-- Social -->
           <div>
-            <p style="font-size:13px; color:var(--text-muted); margin-bottom:14px; text-transform:uppercase; letter-spacing:1px;">Find me on</p>
+            <p class="social-label">Find me on</p>
             <div class="social-links">
               <a href="https://github.com/hunain6" target="_blank" rel="noopener"
                  class="social-link" aria-label="GitHub" title="GitHub">
@@ -344,18 +289,11 @@
               </a>
             </div>
           </div>
-        </div>
-
-        <!-- 3D Model -->
-        <div class="contact-right reveal reveal-delay-2">
-          <canvas id="contact-3d" aria-hidden="true"></canvas>
-          <p style="text-align:center; margin-top:16px; font-size:12px; color:var(--text-muted); letter-spacing:1px;">
-            ↑ Mouse over to interact
-          </p>
-        </div>
+        </aside>
       </div>
     </div>
   </section>
+  </main>
 
   <!-- ════════════════════════════════════════
        FOOTER
@@ -392,7 +330,8 @@
           <ul class="footer-links">
             <li><a href="#hero">Home</a></li>
             <li><a href="#about">About</a></li>
-            <li><a href="#projects">Projects</a></li>
+            <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
             <li><a href="#certifications">Certifications</a></li>
             <li><a href="#contact">Contact</a></li>
           </ul>
@@ -413,37 +352,33 @@
       <!-- Bottom -->
       <div class="footer-bottom">
         <p class="footer-copy">
-          © 2025 <span>Hunain Farhat</span>. Crafted with ☕ and lots of Python.
-        </p>
-        <p class="footer-copy">
-          Built with <span>Three.js</span> · Tailwind CSS
+          © <span>Hunain Farhat</span>
         </p>
       </div>
     </div>
   </footer>
 
+  <button type="button" class="back-to-top" id="back-to-top" aria-label="Back to top" hidden>
+    <span aria-hidden="true">↑</span>
+  </button>
+
+  <dialog class="detail-dialog" id="portfolio-detail" aria-labelledby="detail-title">
+    <div class="detail-panel">
+      <div class="detail-header">
+        <h2 id="detail-title"></h2>
+        <button type="button" class="detail-close" aria-label="Close details" autofocus>
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="detail-content"></div>
+    </div>
+  </dialog>
+
   <!-- ════════════════════════════════════════
        SCRIPTS
   ═══════════════════════════════════════════ -->
-  <!-- Three.js CDN -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
-
-  <!-- Portfolio JS (defer after Three.js) -->
-  <script>
-    // Load scripts in order after DOM ready
-    window.addEventListener('load', function () {
-      function loadScript(src, cb) {
-        const s = document.createElement('script');
-        s.src = src;
-        s.onload = cb;
-        document.body.appendChild(s);
-      }
-      loadScript('js/three-hero.js', function () {
-        loadScript('js/three-contact.js', null);
-      });
-    });
-  </script>
   <script src="js/projects.js" defer></script>
   <script src="js/main.js" defer></script>
+  <script src="js/art.js" defer></script>
 </body>
 </html>
