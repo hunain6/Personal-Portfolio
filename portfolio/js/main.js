@@ -98,17 +98,22 @@
   const form = document.getElementById('contact-form');
   const contactStatus = document.getElementById('contact-status');
   const sendButton = form.querySelector('button[type="submit"]');
-  const contactFields = [...form.querySelectorAll('input, textarea')];
-  const contactEndpoint = new URL(form.action);
-  contactEndpoint.pathname = '/ajax' + contactEndpoint.pathname;
+  const contactFields = [...form.querySelectorAll('.form-group input, .form-group textarea')];
 
   function emailDraft(data) {
     const address = document.getElementById('contact-email').getAttribute('href');
-    const subject = encodeURIComponent(data.get('subject'));
+    const subject = encodeURIComponent(data.get('subject')?.trim() || 'Portfolio contact');
     const body = encodeURIComponent(
       'Name: ' + data.get('name') + '\r\nReply to: ' + data.get('email') + '\r\n\r\n' + data.get('message')
     );
     return address + '?subject=' + subject + '&body=' + body;
+  }
+
+  function showEmailFallback(data, message) {
+    const draft = document.createElement('a');
+    draft.href = emailDraft(data);
+    draft.textContent = 'Open your draft in email';
+    contactStatus.replaceChildren(message + ' ', draft, '.');
   }
 
   form.addEventListener('input', (event) => {
@@ -121,40 +126,48 @@
     event.preventDefault();
     if (sendButton.disabled) return;
     const data = new FormData(form);
-    for (const [field, value] of data) {
-      if (!value.trim()) {
-        const input = form.elements.namedItem(field);
+    if (data.has('botcheck')) return;
+
+    for (const input of contactFields) {
+      const value = input.value.trim();
+      if (input.required && !value) {
         input.setCustomValidity('Please complete this field.');
         input.reportValidity();
         return;
       }
-      data.set(field, value.trim());
+      data.set(input.name, value);
+    }
+    if (!data.get('subject')) data.set('subject', 'Portfolio contact');
+
+    if (!data.get('access_key').trim()) {
+      showEmailFallback(data, 'Direct delivery is currently unavailable.');
+      return;
     }
 
     sendButton.disabled = true;
+    const buttonLabel = sendButton.textContent;
+    sendButton.textContent = 'Sending…';
     contactFields.forEach(field => { field.readOnly = true; });
     contactStatus.textContent = 'Sending your message…';
 
     try {
-      const response = await fetch(contactEndpoint, {
+      const response = await fetch(form.action, {
         method: 'POST',
         headers: { Accept: 'application/json' },
         body: data,
         signal: AbortSignal.timeout(12000)
       });
       const result = await response.json();
-      if (!response.ok || (result.success !== true && result.success !== 'true')) {
+      if (!response.ok || result.success !== true) {
         throw new Error('Submission was not confirmed');
       }
       form.reset();
       contactStatus.textContent = 'Thanks! Your message was submitted.';
     } catch {
-      const draft = document.createElement('a');
-      draft.href = emailDraft(data);
-      draft.textContent = 'Open your draft in email';
-      contactStatus.replaceChildren('Delivery could not be confirmed. ', draft, '.');
+      showEmailFallback(data, 'Delivery could not be confirmed.');
     } finally {
       contactFields.forEach(field => { field.readOnly = false; });
+      sendButton.textContent = buttonLabel;
       sendButton.disabled = false;
     }
   });
