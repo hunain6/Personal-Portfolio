@@ -68,6 +68,10 @@
   const skillUsage = document.getElementById('skill-usage');
   const skillTitle = document.getElementById('skill-usage-title');
   const skillContent = skillUsage.querySelector('.skill-usage-content');
+  const skillNotes = new Map([
+    ['Git / GitHub', 'I use Git and GitHub to keep track of all my projects and their changes.'],
+    ['Linux', 'Practicing Rocky Linux.']
+  ]);
   const additionalSkillUses = [
     {
       title: 'Personal Portfolio',
@@ -136,9 +140,7 @@
 
     if (!matches.length) {
       const message = document.createElement('p');
-      message.textContent = skill === 'Git / GitHub'
-        ? 'I use Git and GitHub to keep track of all my projects and their changes.'
-        : 'No use is documented in the featured projects.';
+      message.textContent = skillNotes.get(skill) ?? 'No use is documented in the featured projects.';
       skillContent.replaceChildren(message);
     } else {
       const list = document.createElement('ul');

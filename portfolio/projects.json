@@ -9,6 +9,7 @@
       "PyMuPDF",
       "LangChain",
       "ChromaDB",
+      "SQLite",
       "LiteLLM",
       "AWS Bedrock",
       "React",
@@ -23,6 +24,7 @@
       "FastAPI": "Exposes the API used by the research assistant frontend.",
       "RAG": "Retrieves passages from uploaded papers so answers can cite the source pages.",
       "ChromaDB": "Stores document embeddings for similarity search.",
+      "SQLite": "Stores user sessions, chat history, and related application records.",
       "LangChain": "Supports document chunking and retrieval.",
       "JavaScript": "Powers the React interface for working with papers and AI responses."
     }

@@ -64,7 +64,7 @@ ul { list-style: none; }
 .nav-inner { min-height: var(--nav-h); display: flex; align-items: center; justify-content: space-between; gap: 24px; }
 .nav-logo { font: 700 1.55rem/1 var(--font-display); letter-spacing: -.07em; }
 .nav-logo span { color: var(--accent); }
-.nav-links { display: flex; align-items: center; gap: clamp(16px, 3vw, 36px); }
+.nav-links { display: flex; align-items: center; gap: clamp(12px, 2vw, 28px); }
 .nav-links a { color: var(--muted); font-size: .875rem; font-weight: 600; }
 .nav-links a:hover, .nav-links a.active { color: var(--accent); }
 .nav-links .nav-cta { display: inline-flex; padding: 8px 17px; border: 1px solid var(--line); border-radius: 999px; }
@@ -156,6 +156,25 @@ ul { list-style: none; }
 .stat-card { padding: 16px 7px; text-align: center; background: #f7f8fe; border: 1px solid var(--line); border-radius: 12px; }
 .stat-number { color: var(--accent); font: 700 clamp(1.65rem, 4vw, 2.5rem)/1.05 var(--font-display); }
 .stat-label { margin-top: 6px; color: var(--muted); font-size: .75rem; line-height: 1.4; }
+
+.experience-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: 20px;
+  list-style: none;
+}
+.experience-entry {
+  padding: clamp(18px, 3vw, 30px);
+  border: 1px solid var(--line);
+  border-inline-start: 3px solid var(--accent);
+  border-radius: 14px;
+  background: #f7f8fe;
+}
+.experience-entry h3 { font: 700 1.3rem/1.2 var(--font-display); }
+.experience-employer { margin-top: 5px; color: var(--accent); font-weight: 600; }
+.experience-dates { color: var(--muted); font-size: .82rem; }
+.experience-details { margin-top: 14px; padding-inline-start: 1.15rem; color: var(--muted); list-style: disc; }
+.experience-details li + li { margin-top: 6px; }
 
 
 #skills { text-align: center; padding-block: clamp(50px, 6vw, 90px); }
