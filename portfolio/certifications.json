@@ -1,5 +1,13 @@
 [
-  
+  {
+    "id": 4,
+    "title": "Full Stack Generative and Agentic AI with Python",
+    "issuer": "Udemy",
+    "date": "December 2026",
+    "category": "AI",
+    "credential": "https://ude.my/UC-cbc13829-20c0-42b9-8fe1-a7b54fef7d35",
+    "image": "assets/images/Udemy Certificate.jpg"
+  },
   {
     "id": 1,
     "title": "AI For Everyone (Coursera)",
