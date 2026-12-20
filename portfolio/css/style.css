@@ -448,3 +448,67 @@ body:has(.detail-dialog[open]) { overflow: hidden; }
   border-color: var(--navy);
   color: #fff;
 }
+
+:root { --surface: #fff; }
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ink: #edf1ff;
+  --muted: #b4c1d9;
+  --accent: #aabaff;
+  --accent-soft: #263251;
+  --line: #35425e;
+  --surface: #171f32;
+}
+[data-theme="dark"] body { background: #101625; }
+[data-theme="dark"] :is(#navbar, .project-card, .cert-card, .experience-entry, .stat-card,
+  .contact-form, .social-link, .form-group input, .form-group textarea, .back-to-top,
+  .skill-usage, .cert-image) { background: var(--surface); border-color: var(--line); }
+[data-theme="dark"] .experience-entry { border-inline-start-color: var(--accent); }
+[data-theme="dark"] :is(.contact-details, .detail-panel) {
+  background: linear-gradient(145deg, #1e2942, var(--surface));
+  border-color: var(--line);
+}
+[data-theme="dark"] :is(.contact-info-icon, .detail-close:hover) { background: var(--accent-soft); }
+[data-theme="dark"] .contact-form .btn-primary { color: #101625; }
+[data-theme="dark"] .contact-form .btn-primary:hover { background: #c6d0ff; }
+[data-theme="dark"] .form-group ::placeholder { color: var(--muted); }
+[data-theme="dark"] .constellation { background: radial-gradient(ellipse closest-side, #243355, transparent); }
+[data-theme="dark"] .skill-card button > span:last-child { text-shadow: 0 1px 4px #101625; }
+[data-theme="dark"] .skill-icon { color: #3447cb; }
+
+.nav-logo { margin-inline-end: auto; }
+.nav-inner { gap: 12px; }
+.theme-toggle {
+  position: relative;
+  flex: 0 0 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+}
+.theme-toggle:is(:hover, :focus-visible, [aria-pressed="true"]) {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.theme-toggle span {
+  position: absolute;
+  top: calc(100% + 6px);
+  z-index: 1;
+  padding: 3px 9px;
+  border-radius: 5px;
+  background: var(--ink);
+  color: var(--surface);
+  font-size: .75rem;
+  visibility: hidden;
+  pointer-events: none;
+}
+.theme-toggle:is(:hover, :focus-visible) span { visibility: visible; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .slide-in { animation: content-arrive .55s cubic-bezier(.2,.7,.25,1) both; }
+  @keyframes content-arrive {
+    from { opacity: .25; translate: 0 20px; }
+    to { opacity: 1; translate: 0 0; }
+  }
+}

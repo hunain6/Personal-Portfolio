@@ -35,7 +35,7 @@
       hamburger.focus();
     }
   });
-  const mobileNav = window.matchMedia('(max-width: 800px)');
+  const mobileNav = window.matchMedia('(max-width: 900px)');
   mobileNav.addEventListener('change', () => setMenuOpen(false));
 
   function updateScrollNavigation() {
@@ -174,3 +174,34 @@
 
   loadCerts();
 })();
+
+{
+  const root = document.documentElement;
+  const toggle = document.querySelector('.theme-toggle');
+  toggle.setAttribute('aria-pressed', String(root.dataset.theme === 'dark'));
+  toggle.addEventListener('click', () => {
+    const dark = root.dataset.theme !== 'dark';
+    root.dataset.theme = dark ? 'dark' : 'light';
+    toggle.setAttribute('aria-pressed', String(dark));
+    try { localStorage.setItem('portfolio-theme', root.dataset.theme); } catch {}
+  });
+
+  if ('IntersectionObserver' in window) {
+    const arrivals = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('slide-in');
+          arrivals.unobserve(entry.target);
+        }
+      }
+    });
+    document.querySelectorAll('.section-header, .about-content, .about-image-wrap, .experience-entry, .constellation, .contact-form, .contact-details')
+      .forEach(element => arrivals.observe(element));
+    for (const grid of document.querySelectorAll('.projects-grid, .certs-grid')) {
+      const observeCards = () => grid.querySelectorAll('.project-card, .cert-card')
+        .forEach(card => arrivals.observe(card));
+      observeCards();
+      new MutationObserver(observeCards).observe(grid, { childList: true });
+    }
+  }
+}
