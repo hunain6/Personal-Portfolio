@@ -8,10 +8,8 @@
 
   const grid = document.getElementById('projects-grid');
   const dialog = document.getElementById('portfolio-detail');
-  const panel = dialog.querySelector('.detail-panel');
   const title = document.getElementById('detail-title');
   const content = dialog.querySelector('.detail-content');
-  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   let projects = [];
 
   async function loadProjects() {
@@ -21,7 +19,6 @@
       projects = await res.json();
       grid.innerHTML = projects.map(renderCard).join('');
     } catch (err) {
-      grid.textContent = 'Projects are unavailable right now.';
       console.warn('Could not load projects.json', err);
     }
   }
@@ -48,10 +45,9 @@
     `;
   }
 
-  function showDetail(heading, nodes, tilt = false) {
+  function showDetail(heading, nodes) {
     title.textContent = heading;
     content.replaceChildren(...nodes);
-    dialog.classList.toggle('can-tilt', tilt);
     dialog.showModal();
   }
 
@@ -61,7 +57,7 @@
     const card = button.closest('.project-card');
     const project = projects.find(item => String(item.id) === button.dataset.project);
     const nodes = [...card.querySelectorAll('.project-desc, .project-tags, .project-card-links')];
-    showDetail(project.title, nodes.map(node => node.cloneNode(true)), true);
+    showDetail(project.title, nodes.map(node => node.cloneNode(true)));
   });
 
   const skillsGrid = document.querySelector('.skills-grid');
@@ -193,32 +189,11 @@
     if (!entry.isIntersecting) hideSkillUsage();
   }).observe(document.getElementById('skills'));
 
-  function resetTilt() {
-    panel.style.removeProperty('--tilt-x');
-    panel.style.removeProperty('--tilt-y');
-  }
-
-  function tiltTowardPointer(event) {
-    if (!dialog.classList.contains('can-tilt') || reducedMotion.matches) return;
-    const bounds = dialog.getBoundingClientRect();
-    const horizontal = Math.max(-1, Math.min(1, 2 * (event.clientX - bounds.left) / bounds.width - 1));
-    const vertical = Math.max(-1, Math.min(1, 2 * (event.clientY - bounds.top) / bounds.height - 1));
-    panel.style.setProperty('--tilt-x', `${-vertical * 9}deg`);
-    panel.style.setProperty('--tilt-y', `${horizontal * 11}deg`);
-  }
-  panel.addEventListener('pointermove', tiltTowardPointer);
-  panel.addEventListener('pointerdown', tiltTowardPointer);
-
-  for (const event of ['pointerleave', 'pointerup', 'pointercancel']) {
-    panel.addEventListener(event, resetTilt);
-  }
-  reducedMotion.addEventListener('change', resetTilt);
   dialog.querySelector('.detail-close').addEventListener('click', () => dialog.close());
   let pressedBackdrop;
   dialog.addEventListener('pointerdown', event => { pressedBackdrop = event.target === dialog; });
   dialog.addEventListener('click', event => {
     if (pressedBackdrop && event.target === dialog) dialog.close();
   });
-  dialog.addEventListener('close', resetTilt);
   loadProjects();
 })();

@@ -80,7 +80,46 @@
 
   <main>
   <section id="hero" tabindex="-1" aria-label="Introduction">
-    <canvas class="hero-art" aria-hidden="true"></canvas>
+    <svg class="hero-art" viewBox="0 0 1200 620" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <defs>
+        <path id="signal-0" d="M-20 105 H95 C180 105 153 200 240 200 H330" pathLength="100" />
+        <path id="signal-1" d="M95 105 C190 105 201 40 296 40 H410" pathLength="100" />
+        <path id="signal-2" d="M-18 520 H86 C174 520 177 410 266 410 H345" pathLength="100" />
+        <path id="signal-3" d="M1220 478 H1110 C1048 478 1034 392 946 392 H875" pathLength="100" />
+        <path id="signal-4" d="M1110 478 C1024 478 1026 569 928 569 H810" pathLength="100" />
+        <path id="signal-5" d="M1218 84 H1100 C1018 84 1012 172 928 172 H853" pathLength="100" />
+      </defs>
+      <g class="signal-route" style="--delay: 0s">
+        <use href="#signal-0" class="signal-line" />
+        <use href="#signal-0" class="signal-pulse" />
+        <circle cx="330" cy="200" r="4" class="signal-node" />
+      </g>
+      <g class="signal-route secondary" style="--delay: -2s">
+        <use href="#signal-1" class="signal-line" />
+        <use href="#signal-1" class="signal-pulse" />
+        <circle cx="410" cy="40" r="4" class="signal-node" />
+      </g>
+      <g class="signal-route secondary" style="--delay: -4s">
+        <use href="#signal-2" class="signal-line" />
+        <use href="#signal-2" class="signal-pulse" />
+        <circle cx="345" cy="410" r="4" class="signal-node" />
+      </g>
+      <g class="signal-route" style="--delay: -6s">
+        <use href="#signal-3" class="signal-line" />
+        <use href="#signal-3" class="signal-pulse" />
+        <circle cx="875" cy="392" r="4" class="signal-node" />
+      </g>
+      <g class="signal-route secondary" style="--delay: -8s">
+        <use href="#signal-4" class="signal-line" />
+        <use href="#signal-4" class="signal-pulse" />
+        <circle cx="810" cy="569" r="4" class="signal-node" />
+      </g>
+      <g class="signal-route secondary" style="--delay: -10s">
+        <use href="#signal-5" class="signal-line" />
+        <use href="#signal-5" class="signal-pulse" />
+        <circle cx="853" cy="172" r="4" class="signal-node" />
+      </g>
+    </svg>
     <div class="container hero-inner">
       <div class="hero-text">
         <p class="hero-greeting">Software Engineer (AI &amp; ML)</p>
@@ -95,6 +134,7 @@
         </div>
       </div>
     </div>
+    <button class="motion-control" type="button" hidden>Pause motion</button>
   </section>
 
   <!-- ════════════════════════════════════════
@@ -231,7 +271,22 @@
 
       <!-- Cards injected by projects.js -->
       <div class="projects-grid" id="projects-grid" role="list">
-        <p class="form-hint">Loading projects…</p>
+        <article class="project-card-body">
+          <h3 class="project-title"><a href="https://github.com/bilal-hn/ScholarsMate">ScholarsMate: An AI Assistant for Academic Synthesis</a></h3>
+          <p class="project-desc">A RAG assistant that synthesizes uploaded research papers, generates literature matrices, and supports active learning. Layout-aware PDF processing grounds answers in page-level citations. LiteLLM supports multiple providers, with AWS Bedrock as the default.</p>
+        </article>
+        <article class="project-card-body">
+          <h3 class="project-title"><a href="https://github.com/hunain6/ChatSense-A-Fine-Tuned-Chat-Summarizer-Powered-by-LoRA">ChatSense: A fine-tuned Chat Summarizer</a></h3>
+          <p class="project-desc">Summarizes long chat conversations with DistilBART fine-tuned using LoRA. It trains on SAMSum, evaluates summaries with ROUGE, and makes the model available through an interactive Streamlit app.</p>
+        </article>
+        <article class="project-card-body">
+          <h3 class="project-title"><a href="https://github.com/hunain6/Dengue-Risk-Prediction-System">Dengue Risk Prediction System</a></h3>
+          <p class="project-desc">A machine learning platform that combines historical weather records and dengue case data to forecast outbreak risk and support early public health planning.</p>
+        </article>
+        <article class="project-card-body">
+          <h3 class="project-title"><a href="https://github.com/hunain6/Image_Stegnography_App">Image Steganography App</a></h3>
+          <p class="project-desc">A Flutter app that uses image processing to hide and extract text messages within images while preserving their appearance.</p>
+        </article>
       </div>
     </div>
   </section>
@@ -249,7 +304,22 @@
 
       <!-- Cards injected by main.js -->
       <div class="certs-grid" id="certs-grid" role="list">
-        <p class="form-hint">Loading certifications…</p>
+        <article class="project-card-body">
+          <h3 class="project-title"><a href="https://ude.my/UC-cbc13829-20c0-42b9-8fe1-a7b54fef7d35">Full Stack Generative and Agentic AI with Python</a></h3>
+          <p class="project-desc">Udemy</p>
+        </article>
+        <article class="project-card-body">
+          <h3 class="project-title"><a href="https://www.coursera.org/account/accomplishments/verify/Z472PT6ATZR5">AI For Everyone (Coursera)</a></h3>
+          <p class="project-desc">Coursera / DeepLearning.AI</p>
+        </article>
+        <article class="project-card-body">
+          <h3 class="project-title"><a href="https://www.coursera.org/account/accomplishments/verify/JJO1T77BB88E">Introduction to Front-End Development (Coursera)</a></h3>
+          <p class="project-desc">Coursera</p>
+        </article>
+        <article class="project-card-body">
+          <h3 class="project-title"><a href="https://www.coursera.org/account/accomplishments/verify/UJ903PLP35EK">Programming with JavaScript (Coursera)</a></h3>
+          <p class="project-desc">Coursera</p>
+        </article>
       </div>
     </div>
   </section>

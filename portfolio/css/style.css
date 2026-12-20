@@ -83,9 +83,9 @@ ul { list-style: none; }
   font-size: .875rem;
   font-weight: 700;
   line-height: 1.4;
-  transition: background .2s, border-color .2s, transform .2s;
+  transition: background .15s, border-color .15s;
 }
-.btn:hover { transform: translateY(-2px); }
+
 .btn-primary { background: var(--accent); color: #fff; }
 .btn-primary:hover { background: #2838aa; }
 .btn-outline { border-color: var(--line); color: var(--ink); }
@@ -129,12 +129,53 @@ ul { list-style: none; }
   height: 100%;
   pointer-events: none;
 }
+#hero {
+  background: radial-gradient(ellipse at 5% 10%, #1c2949, transparent 53%),
+    radial-gradient(ellipse at 96% 90%, #202644, transparent 50%), var(--navy);
+}
 .hero-art {
-  background:
-    radial-gradient(circle, #b6beff30 1px, transparent 1.2px) center / 26px 26px,
-    radial-gradient(ellipse at 0% 70%, #203678, transparent 54%),
-    radial-gradient(ellipse at 100% 25%, #402877, transparent 53%),
-    #080d21;
+  color: var(--dark-accent);
+  mask-image: linear-gradient(90deg, black 8%, transparent 43% 57%, black 92%);
+}
+.signal-route { --cycle: 14s; }
+.signal-line, .signal-pulse { fill: none; stroke: currentColor; vector-effect: non-scaling-stroke; }
+.signal-line { opacity: .33; }
+.signal-node { fill: currentColor; opacity: .42; }
+.signal-pulse { opacity: 0; stroke-width: 2; stroke-linecap: round; stroke-dasharray: 5 105; }
+.motion-control {
+  position: absolute;
+  right: max(18px, 4vw);
+  bottom: 16px;
+  padding: 9px 13px;
+  border-radius: 20px;
+  border: 1px solid #566383;
+  color: var(--dark-muted);
+  background: var(--navy);
+  font-size: .75rem;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .signal-pulse, .signal-node {
+    animation: signal-travel var(--cycle) linear var(--delay) infinite;
+    animation-play-state: paused;
+  }
+  .signal-node { animation-name: signal-arrival; }
+  .signal-running :is(.signal-pulse, .signal-node) { animation-play-state: running; }
+  @keyframes signal-travel {
+    0% { stroke-dashoffset: 5; opacity: 0; }
+    2%, 16% { opacity: .85; }
+    19%, 100% { stroke-dashoffset: -100; opacity: 0; }
+  }
+  @keyframes signal-arrival { 0%, 15%, 24%, 100% { opacity: .42; } 19% { opacity: 1; } }
+  .hero-text > * { animation: hero-arrive 425ms ease-out backwards; }
+  .hero-name { animation-delay: 55ms; }
+  .hero-bio { animation-delay: 110ms; }
+  .hero-buttons { animation-delay: 165ms; }
+  @keyframes hero-arrive { from { opacity: .2; transform: translateY(10px); } }
+}
+@media (max-width: 620px) {
+  .signal-route { --cycle: 19s; }
+  .signal-route:nth-of-type(4) { transform: translateY(34px); }
+  .signal-route.secondary { display: none; }
 }
 .hero-name {
   background: linear-gradient(115deg, #a6dfff, white 38%, #fff 56%, #bca6ff);
@@ -210,10 +251,10 @@ ul { list-style: none; }
   font-size: clamp(1.65rem, 3vw, 2.55rem);
   background: radial-gradient(circle at 40% 30%, white 35%, #f5f7ff 65%, #ced7ff);
   box-shadow: inset 0 2px 3px white, 0 2px 3px #4551ab40, 0 12px 24px #3148a822;
-  transition: scale .3s, box-shadow .3s;
+  transition: box-shadow .15s;
 }
 .skill-card button:is(:hover, :focus-visible, :active) .skill-icon {
-  scale: 1.16;
+
   box-shadow: 0 0 0 3px #a2b3ff, 0 12px 32px #475cdd50;
 }
 .skill-card button > span:last-child { text-shadow: 0 0 4px white, 0 0 6px white; }
@@ -293,11 +334,6 @@ body:has(.detail-dialog[open]) { overflow: hidden; }
   background: linear-gradient(145deg, #fff 48%, #eff2ff);
   box-shadow: 0 24px 70px #090e2780;
 }
-.can-tilt .detail-panel {
-  transform: perspective(900px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
-  transition: transform 160ms ease-out;
-}
-.can-tilt .detail-header { touch-action: none; }
 .detail-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
 .detail-header h2 { margin: 0; font: 700 clamp(1.45rem, 4vw, 2.1rem)/1.15 var(--font-display); }
 .detail-close {
@@ -348,9 +384,6 @@ body:has(.detail-dialog[open]) { overflow: hidden; }
   background: var(--accent-soft);
   color: var(--accent);
   font-size: 1rem;
-}
-@media (prefers-reduced-motion: reduce) {
-  .can-tilt .detail-panel { transform: none; transition: none; }
 }
 .cert-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; color: var(--muted); font-size: .8rem; }
 .cert-link { align-self: start; margin-top: auto; }
@@ -460,7 +493,8 @@ body:has(.detail-dialog[open]) { overflow: hidden; }
   --surface: #171f32;
 }
 [data-theme="dark"] body { background: #101625; }
-[data-theme="dark"] :is(#navbar, .project-card, .cert-card, .experience-entry, .stat-card,
+[data-theme="dark"] #navbar,
+[data-theme="dark"] :where( .project-card, .cert-card, .experience-entry, .stat-card,
   .contact-form, .social-link, .form-group input, .form-group textarea, .back-to-top,
   .skill-usage, .cert-image) { background: var(--surface); border-color: var(--line); }
 [data-theme="dark"] .experience-entry { border-inline-start-color: var(--accent); }
@@ -506,9 +540,18 @@ body:has(.detail-dialog[open]) { overflow: hidden; }
 .theme-toggle:is(:hover, :focus-visible) span { visibility: visible; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .slide-in { animation: content-arrive .55s cubic-bezier(.2,.7,.25,1) both; }
+  .slide-in { animation: content-arrive .38s cubic-bezier(.2,.7,.25,1); }
   @keyframes content-arrive {
-    from { opacity: .25; translate: 0 20px; }
+    from { opacity: .75; translate: 0 8px; }
     to { opacity: 1; translate: 0 0; }
   }
+}
+
+.project-card { transition: transform .16s ease-out, border-color .16s; }
+.project-card:focus-within { border-color: var(--accent); }
+@media (hover: hover) {
+  .project-card:hover { border-color: var(--accent); }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .project-card:hover { transform: translateY(-3px); }
 }

@@ -1,9 +1,29 @@
 (() => {
-  const hero = document.querySelector('.hero-art');
+  const hero = document.querySelector('#hero');
+  const control = hero.querySelector('.motion-control');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let paused = false;
+  let onScreen = false;
+
+  function updateMotion() {
+    control.hidden = reduced.matches;
+    hero.classList.toggle('signal-running', onScreen && !paused && !document.hidden && !reduced.matches);
+    control.textContent = paused ? 'Resume motion' : 'Pause motion';
+  }
+  control.addEventListener('click', () => {
+    paused = !paused;
+    updateMotion();
+  });
+  document.addEventListener('visibilitychange', updateMotion);
+  reduced.addEventListener('change', updateMotion);
+  new IntersectionObserver(([entry]) => {
+    onScreen = entry.isIntersecting;
+    updateMotion();
+  }).observe(hero);
+
   const stage = document.querySelector('.constellation');
   const strings = stage.querySelector('canvas');
   const cards = [...stage.querySelectorAll('.skill-card')];
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const phoneLayout = matchMedia('(max-width: 620px)');
   const turn = Math.PI * 2;
 
@@ -16,44 +36,7 @@
     return context;
   }
 
-  function drawHero() {
-    const context = prepare(hero);
-    const width = hero.clientWidth;
-    const height = hero.clientHeight;
-    const glow = context.createLinearGradient(0, 0, width, 0);
-    glow.addColorStop(0, '#70dfffaa');
-    glow.addColorStop(.35, '#7196ff33');
-    glow.addColorStop(.65, '#9574ff44');
-    glow.addColorStop(1, '#dfa6ffbb');
-    context.strokeStyle = glow;
-    context.lineWidth = .85;
-    // Two ribbons sweep around the name, with tighter spacing at the folds.
-    for (const direction of [-1, 1]) {
-      for (let line = 0; line < 46; line++) {
-        const t = line / 45;
-        context.beginPath();
-        for (let x = 0; x <= width + 3; x += 3) {
-          const u = direction === 1 ? x / width : 1 - x / width;
-          const wave = Math.sin(u * 6.4 + t * 1.65 - 1.35);
-          const offset = .28 + .18 * wave + t * .14;
-          context.lineTo(x, height * (.5 + direction * offset));
-        }
-        context.stroke();
-      }
-    }
-    for (let i = 1; i <= 110; i++) {
-      context.fillStyle = i % 4 ? '#daeaff77' : '#ffffffdd';
-      context.beginPath();
-      context.arc(width * (i * .61803 % 1), height * (i * i * .13751 % 1), i % 5 ? .85 : 1.7, 0, turn);
-      context.fill();
-    }
-  }
-  new ResizeObserver(drawHero).observe(hero);
-
-  // Keep the logos upright while the connected rings tilt toward the pointer.
   stage.classList.add('ready');
-  const pointer = { x: 0, y: 0 };
-  const tilt = { x: 0, y: 0 };
   let visible = false;
   let frame;
   let context;
@@ -62,7 +45,7 @@
     if (visible && !frame) frame = requestAnimationFrame(drawSkills);
   }
 
-  function drawSkills(time) {
+  function drawSkills() {
     frame = null;
     const width = stage.clientWidth;
     const height = stage.clientHeight;
@@ -70,35 +53,27 @@
     const columns = 4;
     const rows = Math.ceil(cards.length / columns);
     const mobile = width < 590;
-    const phase = reduced.matches ? 0 : time / 1250;
-    tilt.x += (pointer.x - tilt.x) * .09;
-    tilt.y += (pointer.y - tilt.y) * .09;
     context.clearRect(0, 0, width, height);
 
     const points = cards.map((card, index) => {
       const outer = index >= 8;
       const radius = outer ? 1 : index === 0 ? 0 : .54;
       const angle = outer ? (index - 8) * turn / 12 : (index - 1) * turn / 7;
-      const rotation = angle + .045 * Math.sin(phase + radius * 3);
+      const rotation = angle;
       const depth = radius * Math.cos(rotation);
       const active = card.matches(':hover, :focus-within, :active');
-      const motion = reduced.matches ? 0 : 1;
       if (phone) {
         const column = index % columns;
         const row = Math.floor(index / columns);
         const stagger = row % 2 ? .14 : -.14;
         const x = width / columns * (column + .5 + stagger);
-        const y = height / rows * (row + .5)
-          + motion * (3 * Math.sin(phase + index) - (active ? 4 : 0));
+        const y = height / rows * (row + .5);
         card.style.transform = 'translate(' + x + 'px,' + y + 'px)';
         card.style.zIndex = active ? 30 : 10;
         return { x, y: y - 8, active };
       }
-      const shift = motion * (depth * .65 + .35);
-      const x = width / 2 + (width / 2 - (mobile ? 38 : 64)) * radius * Math.sin(rotation)
-        + tilt.x * shift * (mobile ? 9 : 42);
-      const y = height / 2 + (height / 2 - 55) * radius * Math.cos(rotation)
-        + tilt.y * shift * 22 + motion * (5 * Math.sin(phase * 1.6 + index) - (active ? 7 : 0));
+      const x = width / 2 + (width / 2 - (mobile ? 38 : 64)) * radius * Math.sin(rotation);
+      const y = height / 2 + (height / 2 - 55) * radius * Math.cos(rotation);
       const scale = 1 + depth * .13;
       card.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + scale + ')';
       card.style.zIndex = active ? 30 : Math.round(10 + depth * 8);
@@ -137,7 +112,6 @@
         connect(points[0], points[1 + i], 13);
       }
     }
-    if (!reduced.matches) schedule();
   }
 
   new ResizeObserver(() => {
@@ -149,22 +123,8 @@
     if (context) schedule();
   }).observe(stage);
 
-  function steer(event) {
-    const rect = stage.getBoundingClientRect();
-    pointer.x = 2 * (event.clientX - rect.left) / rect.width - 1;
-    pointer.y = 2 * (event.clientY - rect.top) / rect.height - 1;
-    schedule();
+  for (const event of ['pointerover', 'pointerout', 'focusin', 'focusout']) {
+    stage.addEventListener(event, schedule);
   }
-  function reset() {
-    pointer.x = pointer.y = 0;
-    schedule();
-  }
-  stage.addEventListener('pointermove', steer);
-  stage.addEventListener('pointerdown', steer);
-  stage.addEventListener('pointerleave', reset);
-  stage.addEventListener('pointercancel', reset);
-  stage.addEventListener('focusin', schedule);
-  stage.addEventListener('focusout', schedule);
-  reduced.addEventListener('change', schedule);
   phoneLayout.addEventListener('change', schedule);
 })();

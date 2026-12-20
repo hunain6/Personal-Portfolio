@@ -64,7 +64,6 @@
       const certs = await response.json();
       grid.innerHTML = certs.map(renderCert).join('');
     } catch (error) {
-      grid.textContent = 'Certifications are unavailable right now.';
       console.warn('Could not load certifications.json', error);
     }
   }
@@ -195,7 +194,7 @@
         }
       }
     });
-    document.querySelectorAll('.section-header, .about-content, .about-image-wrap, .experience-entry, .constellation, .contact-form, .contact-details')
+    document.querySelectorAll(':is(#experience, #skills, #projects, #certifications) .section-header, .experience-entry, .constellation')
       .forEach(element => arrivals.observe(element));
     for (const grid of document.querySelectorAll('.projects-grid, .certs-grid')) {
       const observeCards = () => grid.querySelectorAll('.project-card, .cert-card')
